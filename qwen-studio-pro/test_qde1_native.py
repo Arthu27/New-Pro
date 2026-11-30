@@ -109,6 +109,32 @@ class NativeTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn('Снимок исследования изменился', result)
         self.assertFalse(any(kind == 'commit' for kind, _ in events))
 
+    async def test_source_requested_before_an_edit_reaches_the_model(self):
+        # Stage asks the model to study the full source first; that source must be in the next prompt.
+        body = ''.join(f'def f{i}(x):\n    return "value-{i}" + str(x)\n\n\n' for i in range(160))
+        original = body + 'def last_marker():\n    return "END-OF-SOURCE"\n'
+        candidate = original.replace('"value-3"', '"value-three"')
+        self.assertLess(len(original.encode()), 8000)
+        agent, source, events, db = self.setup_agent('fix', [
+            message('tree'), message('plan', query='big.py', text='Исправить f3'),
+            message('stage', path='big.py', text=candidate),
+            message('stage', path='big.py', text=candidate), message('finish', text='Готово'),
+        ])
+        source['big.py'] = original.encode()
+        agent.project = ProjectIntelligence(db, lambda _: list(source), source.get)
+        result = await agent.run('Исправь f3 в big.py', 'Agent')
+        prompts = [prompt for name, prompt in events if name == 'action']
+        self.assertIn('END-OF-SOURCE', prompts[3])
+        self.assertIn('Применено: big.py', result)
+
+    def test_required_evidence_survives_the_observation_budget(self):
+        source = {'action':'impact_read', 'path':'big.py', 'result':'y' * 500}
+        later = [{'action':'stage', 'result':'error %d' % index} for index in range(3)]
+        self.assertEqual(native.context_observations([source, *later], 120), later[-2:])
+        kept = native.context_observations([source, *later], 120, source)
+        self.assertEqual(kept[0], source)
+        self.assertEqual(kept, [source])
+
     def test_context_keeps_newest_diagnostic_with_duplicates_removed(self):
         error = {'action':'check', 'result':'failing import'}
         large = {'action':'tree', 'result':'x' * 300}
