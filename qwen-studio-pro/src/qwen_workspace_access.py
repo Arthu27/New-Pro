@@ -11,44 +11,19 @@ from dataclasses import dataclass
 from itertools import islice
 from pathlib import Path
 
-SKIP_NAMES = {
-    'system32', '$recycle.bin', 'node_modules', 'vendor', 'dist', 'build', 'out', 'target', 'coverage', '__pycache__',
-    'venv', 'site-packages', 'bin', 'obj', 'windows', 'windowsapps', 'program files',
-    'program files (x86)', 'programdata', 'appdata', 'system volume information',
-    'bionictools', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'composer.lock',
-    'poetry.lock', 'uv.lock', 'pipfile.lock', 'cargo.lock', 'gemfile.lock',
-    'ssh', 'certs', 'certificates', 'vault', 'keyring', 'id_rsa', 'id_ed25519',
-    'authorized_keys', 'known_hosts', 'kubeconfig', 'serviceaccount', 'auth.json',
-    'local.settings.json', 'local.properties', 'wp-config.php',
-}
-SECRET_NAME = re.compile(
-    r'(?:^|[_. -])(?:env|credentials?|secrets?|passwords?|passwd|tokens?|'
-    r'(?:api|private|access|signing|session|cookie|encryption)[_. -]?keys?|'
-    r'service[_. -]?accounts?)(?:$|[_. -])'
+# Platform-independent path and content rules live in qwen_access_rules so the agent core
+# and its tests import without Win32. They are re-exported here unchanged for existing callers.
+from qwen_access_rules import (  # noqa: F401
+    BINARY_CONTROL, DEVICE_NAME, INVALID_NAME, MAX_DEPTH, MAX_DIR_ITEMS, SECRET_CONTENT, SECRET_NAME,
+    SKIP_NAMES, AccessError, parts_for, safe_name,
 )
-SECRET_CONTENT = re.compile(
-    r'-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|'
-    r'\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|'
-    r'(?:AKIA|ASIA)[A-Z0-9]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-[A-Za-z0-9_-]{20,}|'
-    r'AIza[A-Za-z0-9_-]{30,}|eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,})|'
-    r'\b(?:[\w-]*(?:password|passwd|secret|(?:access|refresh|auth|bearer|bot)[_-]?token|'
-    r'(?:api|private|access|signing|secret|session|cookie|encryption)[_-]?key)|token)["\']?\s*[:=]\s*'
-    r'(?:["\'][^"\'\r\n]{1,}["\']|[A-Za-z0-9_/+.-]{8,}(?=[ \t\r\n,;#]|$))|'
-    r'[A-Za-z][A-Za-z0-9+.-]*://[^\s/:]+:[^\s/@]+@',
-    re.IGNORECASE,
-)
-INVALID_NAME = re.compile(r'[<>:"/\\|?*~\x00-\x1f\x7f\ud800-\udfff]')
-DEVICE_NAME = re.compile(r'^(?:con|prn|aux|nul|clock\$|conin\$|conout\$|com[0-9¹²³]|lpt[0-9¹²³])(?: *\.|$)', re.I)
 
 PROJECT_ID_ENV = 'QDE_WORKSPACE_FILE_ID'
-MAX_DEPTH = 16
-MAX_DIR_ITEMS = 2000
 DRIVE_FIXED = 3
 ERROR_FILE_NOT_FOUND = 2
 ERROR_PATH_NOT_FOUND = 3
 FILE_TYPE_DISK = 1
 BROAD_NAMES = {'users', 'desktop', 'documents', 'downloads', 'onedrive', 'temp', 'tmp'}
-BINARY_CONTROL = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]')
 
 FILE_SHARE_READ = 1
 FILE_SHARE_WRITE = 2
@@ -97,30 +72,8 @@ read_file = windows_api('ReadFile', wt.BOOL, wt.HANDLE, wt.LPVOID, wt.DWORD,
 file_type = windows_api('GetFileType', wt.DWORD, wt.HANDLE)
 
 
-class AccessError(ValueError):
-    """A safe, user-facing filesystem error."""
-
-
 class _MissingPath(AccessError):
     """An eligible file or its parent no longer exists."""
-
-
-def safe_name(name):
-    folded = name.casefold()
-    return bool(name and len(name) <= 200 and not name.startswith('.') and not name.endswith((' ', '.'))
-                and not INVALID_NAME.search(name) and not DEVICE_NAME.match(name)
-                and folded not in SKIP_NAMES and not SECRET_NAME.search(folded))
-
-
-def parts_for(value, *, folder=False):
-    if value == '' and folder:
-        return ()
-    if not isinstance(value, str) or len(value) > 1200:
-        raise AccessError('Недопустимый путь в проекте.')
-    parts = tuple(value.split('/'))
-    if len(parts) > MAX_DEPTH or not all(map(safe_name, parts)):
-        raise AccessError('Недопустимый путь в проекте.')
-    return parts
 
 
 @contextmanager

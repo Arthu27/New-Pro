@@ -8,7 +8,7 @@ import re
 from xml.etree import ElementTree
 from pathlib import PurePosixPath
 from qwen_execution import candidate_digest, evidence_scope
-from qwen_workspace_access import SECRET_CONTENT
+from qwen_access_rules import SECRET_CONTENT
 
 LIMIT = 180
 MAX_SOURCE = 64_000

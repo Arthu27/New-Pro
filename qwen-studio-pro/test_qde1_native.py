@@ -1,5 +1,7 @@
 import asyncio
+import os
 import sqlite3
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -333,6 +335,21 @@ class NativeTest(unittest.IsolatedAsyncioTestCase):
             native.start_control()
         self.assertTrue(native.unsafe_display('value\u202e=2'))
         self.assertFalse(native.unsafe_display('\ufeffvalue=2\r\n'))
+
+    def test_agent_core_imports_without_the_win32_layer(self):
+        # Path and secret rules are shared; loading the agent core must not need kernel32.
+        import qwen_access_rules
+        self.assertIs(native.access, qwen_access_rules)
+        probe = ('import sys, qwen_native_agent, qwen_project_intelligence, qwen_execution; '
+                 'print("qwen_workspace_access" in sys.modules)')
+        loaded = subprocess.run([sys.executable, '-c', probe], cwd=native.__file__.rsplit(os.sep, 1)[0],
+                                capture_output=True, text=True, timeout=60)
+        self.assertEqual((loaded.returncode, loaded.stdout.strip()), (0, 'False'), loaded.stderr)
+        if os.name == 'nt':
+            import qwen_workspace_access
+            for name in ('AccessError', 'parts_for', 'safe_name', 'SECRET_CONTENT', 'BINARY_CONTROL',
+                         'SKIP_NAMES', 'MAX_DEPTH', 'MAX_DIR_ITEMS'):
+                self.assertIs(getattr(qwen_workspace_access, name), getattr(qwen_access_rules, name))
 
     def test_router_rejects_invalid_contract(self):
         self.assertEqual(parse_route({'intent':'architecture'}), 'architecture')

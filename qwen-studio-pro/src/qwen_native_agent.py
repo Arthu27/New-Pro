@@ -12,7 +12,7 @@ import re
 import unicodedata
 from threading import Event, Lock
 
-import qwen_workspace_access as access
+import qwen_access_rules as access
 
 MODES = ('Ask', 'Agent', 'Plan', 'Debug', 'Deep', 'Auto', 'Fast', 'Standard', 'Extended')
 PREFIX = '@studio-agent:'
