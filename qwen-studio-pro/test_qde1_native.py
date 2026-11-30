@@ -179,6 +179,42 @@ class NativeTest(unittest.IsolatedAsyncioTestCase):
         self.assertIn('"status": "FAIL"', statuses[0])
         self.assertIn('"status": "PASS"', statuses[1])
 
+    async def test_check_profile_scope_comes_from_the_profile_not_a_fixture_name(self):
+        bad = 'def double(x):\n    return x + 2\n'
+        good = 'def double(x):\n    return x * 2\n'
+        agent, source, events, _ = self.setup_agent('fix', [
+            message('tree'), message('plan', query='code.py', text='Исправить double'),
+            message('stage', path='code.py', text='def f():\n    return 9\n'),
+            message('stage', path='calc.py', text=good), message('finish', text='Исправление проверено'),
+        ])
+        source['calc.py'] = bad.encode()
+
+        def profile(text):
+            return {**check_python(text, TEST_FILE), 'target_paths':['calc.py']}
+
+        agent.baseline = lambda _: profile(bad)
+        agent.runtime = lambda staged: profile(staged['calc.py'])
+        result = await agent.run('Исправь double в calc.py', 'Agent')
+        self.assertIn('Применено: calc.py', result)
+        self.assertEqual(source['calc.py'], good.encode())
+        self.assertIn(b'return 1', source['code.py'])
+        self.assertNotIn('extra.py', source)
+        self.assertTrue(any('План' in line for kind, line in events if kind == 'event'))
+
+    async def test_profile_without_declared_files_fails_closed(self):
+        agent, source, events, _ = self.setup_agent('fix', [
+            message('tree'), message('plan', query='code.py', text='Исправить'),
+            message('stage', path='code.py', text='def f():\n    return 2\n'), message('finish', text='Готово'),
+        ])
+        report = {key: value for key, value in check_python('def double(x):\n    return x\n', TEST_FILE).items()
+                  if key != 'target_paths'}
+        agent.baseline = lambda _: report
+        agent.runtime = lambda staged: report
+        result = await agent.run('Исправь функцию', 'Agent')
+        self.assertIn('не указал проверяемые файлы', result)
+        self.assertNotIn('commit', [kind for kind, _ in events])
+        self.assertIn(b'return 1', source['code.py'])
+
     async def test_changed_control_suite_blocks_confirmed_write(self):
         bad = 'def double(x):\n    return x + 2\n'
         good = 'def double(x):\n    return x * 2\n'

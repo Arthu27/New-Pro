@@ -15,6 +15,8 @@ class PythonChecks(unittest.TestCase):
         self.assertEqual((good['status'], good['tests'], good['failures']), ('PASS', 3, 0))
         self.assertIn('AssertionError', bad['output'])
         self.assertNotEqual(bad['source_sha256'], good['source_sha256'])
+        # The profile declares the file it verifies, so the agent core needs no fixture name.
+        self.assertEqual((bad['target_paths'], good['target_paths']), (['extra.py'], ['extra.py']))
 
     def test_untrusted_suite_and_unsupported_source_are_blocked(self):
         for source, tests in [

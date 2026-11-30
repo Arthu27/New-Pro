@@ -141,6 +141,15 @@ def use_experience(policy, depth, can_write, intent):
                                   and intent in ('fix', 'multi', 'refactor', 'optimize'))
 
 
+def profile_targets(report):
+    """Files an approved check profile verifies, as declared in its own report."""
+    paths = (report or {}).get('target_paths')
+    if (not isinstance(paths, (list, tuple)) or not 1 <= len(paths) <= 5
+            or any(not isinstance(path, str) or not path for path in paths)):
+        return ()
+    return tuple(dict.fromkeys(paths))
+
+
 def indexed_plan_paths(query, plan, indexed):
     """Resolve unambiguous model spellings against known workspace paths."""
     tokens = re.split(r'[\n,;]+', query)
@@ -364,11 +373,22 @@ class Agent:
                 counts['read'] += len(memory_context['excerpts'])
         baseline = self.baseline(task) if can_write and self.baseline else None
         functional = baseline is not None and baseline.get('runner') == 'bounded-functional'
+        profile_paths = ()
         if baseline is not None:
             profile = 'Функциональная проверка' if functional else 'unittest'
             self.report('[AGENT] ' + profile + ' baseline · ' + compact(baseline, 3400))
             if baseline['status'] not in ('PASS','FAIL'):
                 return 'Проверка недоступна: ' + baseline.get('reason', 'проверка заблокирована'), 'paused'
+            if not functional:
+                # The approved profile names the files it verifies; the core holds no fixture names.
+                profile_paths = profile_targets(baseline)
+                if not profile_paths:
+                    return 'Профиль проверки не указал проверяемые файлы. Запись недоступна.', 'paused'
+                try:
+                    for item in profile_paths:
+                        self.validate_path(item)
+                except ValueError:
+                    return 'Профиль проверки указал недопустимый файл. Запись недоступна.', 'paused'
             diagnostic = {key:value for key,value in baseline.items() if key != 'output'}
             if functional:
                 diagnostic = {key:baseline[key] for key in ('status', 'checks') if key in baseline}
@@ -377,21 +397,23 @@ class Agent:
                                             if line.startswith('AssertionError:')][:6]
             observations.append({'action':'functional_baseline' if functional else 'unittest_baseline',
                                  'result':compact(diagnostic, 1500)})
-            if self.project and baseline.get('runner') == 'unittest':
-                source = self.snapshot('extra.py')
+            if self.project and len(profile_paths) == 1:
+                source_path = profile_paths[0]
+                source = self.snapshot(source_path)
                 if source is not None and hashlib.sha256(source.decode('utf-8-sig').encode()).hexdigest() == baseline.get('source_sha256'):
-                    inspected['extra.py'] = source
+                    inspected[source_path] = source
                     counts['read'] += 1
                     observations.append({'action':'read', 'result':compact({
-                        'path':'extra.py', 'text':source.decode('utf-8-sig'),
+                        'path':source_path, 'text':source.decode('utf-8-sig'),
                     }, 8000)})
-            if self.project and baseline.get('runner') == 'unittest' and baseline['status'] == 'FAIL':
-                try:
-                    incident = self.project.record_incident('extra.py', 'test_failure')
-                except ValueError:
-                    self.report('[AGENT] Инцидент не связан с текущей картой проекта.')
-                else:
-                    self.report('[AGENT] Инцидент · ' + compact(incident, 1500))
+            if self.project and profile_paths and baseline['status'] == 'FAIL':
+                for source_path in profile_paths:
+                    try:
+                        incident = self.project.record_incident(source_path, 'test_failure')
+                    except ValueError:
+                        self.report('[AGENT] Инцидент не связан с текущей картой проекта.')
+                    else:
+                        self.report('[AGENT] Инцидент · ' + compact(incident, 1500))
         max_steps, tokens_left = {
             'FAST':(8, 11200), 'STANDARD':(12, 17500),
             'DEEP':(16, 24000), 'EXTENDED':(20, 28000),
@@ -533,7 +555,7 @@ class Agent:
                         if len(proposed_targets) > 5:
                             raise AgentError('Разбейте задачу на части, в плане более пяти файлов.')
                     if baseline is not None and not functional:
-                        proposed_targets = ('extra.py',)
+                        proposed_targets = profile_paths
                     if staged and not set(staged).issubset(proposed_targets):
                         raise AgentError('Область плана зафиксирована после подготовки первого файла.')
                     targets = proposed_targets if can_write else ()
@@ -616,8 +638,8 @@ class Agent:
                         raise AgentError('Размер файла превышает лимит.')
                     if access.SECRET_CONTENT.search(text) or access.BINARY_CONTROL.search(text) or unsafe_display(text):
                         raise AgentError('Кандидат содержит секрет или недопустимые символы.')
-                    if baseline is not None and not functional and path != 'extra.py':
-                        raise AgentError('Этот профиль проверяет только правки extra.py.')
+                    if baseline is not None and not functional and path not in profile_paths:
+                        raise AgentError('Этот профиль проверяет только правки: ' + ', '.join(profile_paths) + '.')
                     if self.project:
                         impact = self.project.impact(path)
                         self.report('[AGENT] Влияние правки · ' + compact(impact, 1500))
@@ -757,8 +779,9 @@ class Agent:
             scope = self.project.verification_scope(changes, criteria)
             static_evidence = {**checks, 'candidate_sha256': digest, 'scope': scope}
             architecture_evidence = {**architecture, 'candidate_sha256': digest, 'scope': scope}
-            if runtime and runtime.get('runner') == 'unittest' and set(changes) == {'extra.py'}:
-                if runtime.get('source_sha256') == hashlib.sha256(changes['extra.py'].encode()).hexdigest():
+            checked_paths = profile_targets(runtime) if runtime and runtime.get('runner') == 'unittest' else ()
+            if len(checked_paths) == 1 and set(changes) == set(checked_paths):
+                if runtime.get('source_sha256') == hashlib.sha256(changes[checked_paths[0]].encode()).hexdigest():
                     runtime = {**runtime, 'candidate_sha256': digest, 'scope': scope}
             execution = {'status':'NOT RUN'} if runtime and runtime.get('runner') == 'bounded-functional' else runtime
             gate = quality_gate(static_evidence, architecture_evidence, execution,

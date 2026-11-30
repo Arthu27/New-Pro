@@ -7,6 +7,8 @@ import time
 import types
 import unittest
 
+# The profile declares which project file it verifies; the agent core reads it from the report.
+SOURCE_PATH = 'extra.py'
 TEST_FILE = """import unittest
 from extra import double
 
@@ -92,7 +94,8 @@ def check(source, tests):
     result = unittest.TextTestRunner(stream=stream, verbosity=2).run(
         unittest.TestLoader().loadTestsFromModule(fixture))
     passed = result.wasSuccessful()
-    return {'status':'PASS' if passed else 'FAIL', 'runner':'unittest', 'exit_code':0 if passed else 1,
+    return {'status':'PASS' if passed else 'FAIL', 'runner':'unittest', 'target_paths':[SOURCE_PATH],
+            'exit_code':0 if passed else 1,
             'tests':result.testsRun, 'failures':len(result.failures), 'errors':len(result.errors),
             'skipped':len(result.skipped), 'output':stream.getvalue()[-3200:],
             'source_sha256':hashlib.sha256(source.encode()).hexdigest(),
