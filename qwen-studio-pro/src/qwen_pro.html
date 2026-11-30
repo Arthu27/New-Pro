@@ -1,0 +1,568 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Qwen Dev Studio Pro</title><style>
+:root{color-scheme:dark;--bg:#111217;--side:#17191f;--panel:#1b1e26;--line:#2b2e39;--text:#e9eaf0;--muted:#9298aa;--accent:#a9a0ff;--green:#80d2ae;--amber:#e6be83}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 'Segoe UI',system-ui,sans-serif;height:100dvh;overflow:hidden}button,input,textarea,select{font:inherit;color:inherit}button{background:transparent;border:1px solid transparent;border-radius:8px;cursor:pointer;padding:9px 12px;text-align:left}button:hover:not(:disabled){background:#252833}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}h1,h2,p{margin:0}small,.muted{color:var(--muted)}.shell{height:100%;display:grid;grid-template-columns:248px minmax(0,1fr) 310px;grid-template-rows:64px minmax(0,1fr) 32px}.top{grid-column:1/-1;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:14px;background:#15171d}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#c1b9ff,#7468c7);display:grid;place-items:center;color:#191629;font-size:21px;font-weight:800}.brand{font-weight:650;letter-spacing:-.4px;font-size:16px}.version{font-size:10px;letter-spacing:.1em;color:var(--muted)}.spacer{flex:1}.status{border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12px;display:flex;gap:7px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}.status[data-state=ready] .dot{background:var(--green)}.status[data-state=offline] .dot{background:#d07883}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:18px 12px;overflow:auto;display:flex;flex-direction:column;gap:18px}.section-title{font-size:10px;color:var(--muted);letter-spacing:.13em;font-weight:700;padding:0 10px 6px}.project{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.project strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.project small{display:block;overflow-wrap:anywhere;font-size:11px;line-height:1.4;margin-top:3px}.project button{width:100%;margin-top:8px;background:#292b38;text-align:center;padding:6px}.nav{display:grid;gap:3px}.nav button{display:flex;gap:11px;align-items:center;color:#c5c8d5}.nav button span{width:20px;color:var(--accent);text-align:center}.nav button.active{background:#2b2b40;color:#e3ddff}.main{min-width:0;display:flex;flex-direction:column;overflow:hidden}.heading{padding:20px 30px 13px;border-bottom:1px solid var(--line)}.heading h1{font-size:19px;font-weight:600;letter-spacing:-.4px}.heading p{font-size:12px;color:var(--muted)}.chat{flex:1;overflow:auto;padding:30px clamp(18px,4vw,60px);scrollbar-color:#3b3d4b transparent}.welcome{max-width:680px;margin:6vh auto 20px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;font-weight:700}.welcome h2{font-size:clamp(24px,3vw,38px);font-weight:600;letter-spacing:-1.6px;line-height:1.2;margin:13px 0}.welcome p{color:var(--muted);max-width:520px}.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.suggestions button{border:1px solid var(--line);background:var(--side);padding:14px;min-height:88px}.suggestions strong{display:block;font-weight:600}.suggestions small{display:block;margin-top:4px}.message{max-width:820px;margin:0 auto 25px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}.avatar{height:30px;border-radius:9px;background:#302d49;color:var(--accent);display:grid;place-items:center;font-weight:700}.message.user .avatar{background:#30333c;color:#c4c8d6}.message .name{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.06em;margin-bottom:6px}.body{white-space:pre-wrap;overflow-wrap:anywhere}.message.user .body{background:#21242d;border:1px solid var(--line);padding:12px 15px;border-radius:0 12px 12px 12px}.copy{font-size:11px;color:var(--muted);padding:3px 6px;margin-top:5px}.composer-area{padding:8px clamp(18px,4vw,60px) 18px}.composer{max-width:820px;margin:auto;background:var(--panel);border:1px solid #373a49;border-radius:16px;padding:12px;box-shadow:0 10px 35px #0002}.composer textarea{background:transparent;border:0;resize:vertical;min-height:64px;max-height:180px;width:100%;padding:5px 8px;outline:none!important}.tools{display:flex;align-items:center;gap:8px}.tools select{background:#252832;border:1px solid var(--line);border-radius:8px;padding:7px 10px}.primary{background:var(--accent);color:#171525;font-weight:650;text-align:center}.primary:hover:not(:disabled){background:#c1baff}.approval{max-width:820px;margin:0 auto 10px;border:1px solid #78654a;background:#29241e;padding:12px 15px;border-radius:12px}.approval p{color:var(--amber);white-space:pre-wrap;overflow-wrap:anywhere}.approval .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.outline{border:1px solid var(--line);background:var(--panel)}.right{background:var(--side);border-left:1px solid var(--line);display:flex;min-width:0;flex-direction:column;overflow:hidden}.right-head{padding:17px 16px 10px}.right-head h2{font-size:14px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:0 12px 12px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px}.metric b{display:block;font-size:19px;font-weight:600}.metric small{font-size:10px}.tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}.tabs button{padding:7px 10px;color:var(--muted);font-size:12px;border-radius:7px 7px 0 0}.tabs button.active{color:var(--accent);border-bottom:2px solid var(--accent)}.log{flex:1;overflow:auto;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.7 Consolas,monospace;scrollbar-color:#3b3d4b transparent}.log div{padding:3px 0;color:#a6acbc}.log .ok{color:var(--green)}.log .error,.log .minus{color:#ef9ca5}.log .plus{color:var(--green)}.log .phase{color:var(--accent)}.footer{grid-column:1/-1;border-top:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:14px;font-size:11px;color:var(--muted);background:#15171d}.toast{position:fixed;right:20px;bottom:45px;padding:12px 16px;background:#352b35;border:1px solid #75505c;border-radius:10px;max-width:420px;white-space:pre-wrap;z-index:10}.hidden{display:none!important}dialog{background:var(--panel);color:var(--text);border:1px solid #444756;border-radius:15px;padding:24px;width:min(560px,90vw)}dialog::backdrop{background:#0009}dialog input{width:100%;background:var(--bg);border:1px solid var(--line);padding:11px;border-radius:8px;margin:12px 0}.dialog-actions{display:flex;justify-content:flex-end;gap:8px}#historyBody{max-height:65vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0}#historyBody .history-item{padding:12px 0;border-top:1px solid var(--line)}@media(max-width:1050px){.shell{grid-template-columns:210px minmax(0,1fr) 250px}}@media(max-width:820px){.shell{grid-template-columns:190px minmax(0,1fr)}.right{display:none}.heading{padding:14px 20px}}@media(max-width:550px){.shell{grid-template-columns:minmax(0,1fr)}.sidebar{display:none}.top{padding:0 12px}.suggestions{grid-template-columns:1fr}.brand{font-size:14px}.top .version{display:none}.footer{gap:7px}.heading{padding:12px}.composer-area{padding:8px 12px}.chat{padding:18px 12px}.tools small{display:none}}
+
+.body.formatted{white-space:normal}.body.formatted p{margin:0 0 11px}.body.formatted h2,.body.formatted h3,.body.formatted h4{font-weight:650;line-height:1.35;margin:19px 0 9px;letter-spacing:-.3px}.body.formatted h2{font-size:21px}.body.formatted h3{font-size:17px}.body.formatted h4{font-size:15px}.body.formatted ul,.body.formatted ol{padding-left:22px;margin:6px 0 12px}.body.formatted li{margin:4px 0}.body.formatted code:not(pre code){background:#292c39;color:#cec7ff;padding:2px 5px;border-radius:4px;font:12px Consolas,monospace}.codeblock{border:1px solid var(--line);border-radius:10px;background:#14161c;margin:12px 0;overflow:hidden}.codehead{display:flex;align-items:center;justify-content:space-between;background:#20232b;padding:6px 12px;color:var(--muted);font:11px Consolas,monospace}.codehead button{font:11px 'Segoe UI',sans-serif;padding:4px 8px;color:#c5c8d5}.codeblock pre{font:12px/1.65 Consolas,monospace;margin:0;padding:13px;overflow:auto;white-space:pre;tab-size:4}.body.formatted hr{border:0;border-top:1px solid var(--line);margin:18px 0}.tablewrap{overflow:auto;margin:10px 0}.body table{border-collapse:collapse;font-size:12px;width:100%;min-width:320px}.body th,.body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.body th{background:#242730}.body blockquote{margin:10px 0;padding-left:13px;border-left:3px solid #736bad;color:var(--muted)}.approval .reviewbtn{color:#e6be83;border:1px solid #78654a;margin-right:auto}.wide-log{width:min(980px,94vw)}#wideLogBody{height:60vh;overflow:auto;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin:12px 0;font:12px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;scrollbar-color:#3b3d4b transparent}#wideLogBody .ok,#wideLogBody .plus{color:var(--green)}#wideLogBody .minus,#wideLogBody .error{color:#ef9ca5}#wideLogBody .phase{color:var(--accent)}.token-icon{font-variant-numeric:tabular-nums}#topLog{font-size:12px}.result-card .body{border:1px solid var(--line);border-radius:10px;background:var(--side);padding:12px;font:12px/1.65 Consolas,monospace;max-height:440px;overflow:auto}.thinking{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px;max-width:820px;margin:0 auto 15px}.thinking i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:breathe 1.5s ease-in-out infinite}@keyframes breathe{50%{opacity:.35;transform:scale(.75)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:550px){#topLog{padding:5px 7px}.top .status{padding:3px 6px}.top #topProject{padding:5px 7px}.top{gap:7px}.top .logo{width:28px;height:28px}.top .status span{max-width:82px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .brand{font-size:12px}}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px}.fileitem{font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere;border-color:var(--line);background:#191b22}.file-source{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 Consolas,monospace;padding:14px;background:#111217;border-radius:8px;margin:0}
+:root {
+  --bg:#181a1d; --side:#1d2024; --panel:#272a30; --line:#33373e;
+  --text:#eef0f3; --muted:#a8b0bc; --accent:#c4b9ff; --green:#97d6b4; --amber:#efc185;
+  --mono:'Cascadia Mono', 'Consolas', monospace;
+}
+body { font-family:'Inter', 'Segoe UI', sans-serif; }
+.shell { grid-template-columns:270px minmax(0,1fr) 310px; grid-template-rows:60px minmax(0,1fr) 30px; }
+.top, .footer { background:#202227; }
+.top { padding-inline:18px; }
+.top .logo { width:34px; height:34px; border-radius:9px; background:#322d45; color:#ded7ff; box-shadow:none; }
+.brand { letter-spacing:-.3px; }
+.version { color:#bdc4d0; font-size:10px; letter-spacing:.08em; }
+.sidebar { padding:14px 12px 10px; gap:13px; }
+.sidebar .project { background:#23262c; padding:10px; border-radius:8px; }
+.project #projectName, .project #projectPath { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.project #projectPath { color:var(--muted); font:10px/1.6 var(--mono); }
+.project #choose { margin-top:8px; }
+.engine-menu { border-top:1px solid var(--line); padding:7px 2px 0; }
+.engine-menu summary { cursor:pointer; color:var(--muted); padding:4px 5px; }
+.engine-options { display:grid; gap:9px; max-height:min(32vh,280px); overflow:auto; }
+.engine-menu .nav { padding-top:4px; }
+.workspace-head { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px; }
+.workspace-head h2 { font-size:13px; font-weight:650; margin:0; }
+.workspace-explorer { flex:1; min-height:190px; display:flex; flex-direction:column; gap:7px; }
+.workspace-search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px; }
+.workspace-search input, .workspace-search select { min-width:0; background:#181a1e; border:1px solid #41454e; border-radius:6px; padding:6px 7px; font-size:12px; color:var(--text); }
+.workspace-search input { width:100%; }
+.workspace-search button, .workspace-head button { padding:4px 7px; }
+.workspace-search-actions { grid-column:1/-1; display:flex; gap:8px; justify-content:space-between; align-items:center; }
+#explorerStatus { color:var(--muted); font-size:11px; min-height:16px; margin:0 2px; }
+.file-tree { flex:1; min-height:60px; overflow:auto; scrollbar-color:#4d535e transparent; }
+.file-tree details { margin-left:0; }
+.file-tree summary, .tree-file, .search-result { min-height:29px; width:100%; padding:4px 5px; color:var(--text); font-size:12px; text-align:left; cursor:pointer; border-radius:5px; }
+.file-tree summary { list-style:none; display:flex; align-items:center; padding-left:calc(5px + 11px * var(--depth,0)); gap:6px; }
+.file-tree summary::-webkit-details-marker { display:none; }
+.file-tree summary::before { content:'›'; width:8px; flex:none; color:var(--muted); }
+.file-tree details[open] > summary::before { transform:rotate(90deg); }
+.tree-file, .search-result { border:0; background:transparent; box-shadow:none; }
+.tree-file { display:flex; align-items:center; gap:7px; padding-left:calc(17px + 11px * var(--depth,0)); }
+.tree-file span:last-child, .file-tree summary span:last-child, .tab-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.file-tree summary:hover, .tree-file:hover, .search-result:hover, .tree-file[aria-current="true"] { background:#33323d; }
+.tree-file[aria-current="true"] { color:#e1d9ff; box-shadow:inset 2px 0 #b8a5ff; }
+.file-glyph { font:600 9px/1 var(--mono); width:20px; flex:none; color:#c0b6ef; text-align:center; }
+.folder-glyph { color:#e2ba87; font-size:11px; line-height:1; }
+.tree-more { display:block; margin:4px 5px; font-size:11px; padding:3px 7px; }
+.tree-note { padding:3px 7px; font-size:11px; color:var(--muted); }
+.search-result > span, .search-result > small { display:block; overflow-wrap:anywhere; }
+.search-result > small { color:var(--muted); font:10px/1.45 var(--mono); }
+.workspace-bar { display:flex; gap:5px; align-items:center; padding:0 12px; min-height:42px; border-bottom:1px solid var(--line); background:#212429; }
+.workspace-bar button { border:0; background:transparent; border-radius:0; align-self:stretch; height:auto; padding:6px 12px; color:var(--muted); box-shadow:none; border-bottom:2px solid transparent; }
+.workspace-bar button[aria-selected="true"] { color:var(--text); border-bottom-color:var(--accent); }
+.main .heading { padding:16px 20px 12px; }
+.chat-panel { flex:1; display:flex; flex-direction:column; min-height:0; }
+.main .chat { min-height:0; }
+.code-pane { display:flex; flex:1; flex-direction:column; overflow:hidden; min-height:0; min-width:0; background:#191b1f; }
+.code-tabs { display:flex; align-items:stretch; overflow:auto hidden; min-height:38px; background:#212429; scrollbar-width:thin; }
+.code-tabs:not(:empty) { border-bottom:1px solid var(--line); }
+.file-tab { display:flex; flex:0 0 auto; gap:3px; align-items:center; max-width:200px; border-right:1px solid var(--line); color:var(--muted); }
+.file-tab.is-active { background:#292932; box-shadow:inset 0 2px #b8a5ff; color:var(--text); }
+.file-tab button { border:0; border-radius:0; color:inherit; background:transparent; box-shadow:none; font-size:12px; }
+.file-tab .tab-name { max-width:155px; padding:8px 5px 8px 10px; }
+.file-tab .close-tab { padding:5px 7px; margin-right:3px; border-radius:5px; }
+.file-tab button:hover { background:#3b3b47; }
+.code-toolbar { display:flex; justify-content:space-between; gap:12px; align-items:center; min-height:31px; padding:4px 12px; color:var(--muted); background:#1d2024; border-bottom:1px solid #30343a; font:11px var(--mono); }
+.code-toolbar span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.code-toolbar span:last-child { flex:none; }
+.code-scroll { flex:1; overflow:auto; min-height:0; scrollbar-color:#4d535e transparent; }
+.code-lines { min-width:max-content; font:12px/1.65 var(--mono); padding:8px 0 20px; }
+.code-line { display:grid; grid-template-columns:4.5em 1fr; min-height:1.65em; }
+.code-line code { font:inherit; white-space:pre; tab-size:4; padding:0 18px 0 13px; }
+.line-no { position:sticky; left:0; background:#1d2024; text-align:right; padding-right:12px; color:#929ba9; user-select:none; border-right:1px solid #343941; }
+.code-line.is-target, .code-line.is-target .line-no { background:#343044; }
+.syntax-key { color:#c7b2ff; }
+.syntax-comment { color:#9ba8b6; }
+.syntax-string { color:#a5d7ad; }
+.syntax-number { color:#eac58c; }
+.syntax-operator { color:#a9bff1; }
+.code-empty { color:var(--muted); display:grid; place-content:center; margin:0; min-height:100%; padding:20px; text-align:center; }
+.code-empty strong { color:var(--text); display:block; font-size:17px; margin-bottom:4px; }
+.main[data-pane="code"] .composer { display:none; }
+.main[data-pane="code"] .composer-area:has(.approval.hidden):has(.thinking.hidden) { display:none; }
+.main[data-pane="code"] .composer-area { padding:7px 12px 10px; }
+.right-head, .tabs { background:#212429; }
+.right .log { scrollbar-color:#4d535e transparent; }
+.workspace-search :focus-visible, .file-tree :focus-visible, .workspace-bar :focus-visible,
+.code-pane :focus-visible, .engine-menu :focus-visible { outline:2px solid #ccbfff; outline-offset:-2px; }
+#topExplorer { display:none; }
+@media (max-width:1130px) { .shell { grid-template-columns:225px minmax(0,1fr) 255px; } }
+@media (max-width:870px) { .shell { grid-template-columns:225px minmax(0,1fr); } .right { display:none; } }
+@media (max-width:620px) {
+  .shell { grid-template-columns:minmax(0,1fr); }
+  #topExplorer { display:inline-flex; }
+  .top { padding-inline:8px; gap:6px; }
+  .top .logo, .top #topProject, .top .version, .top .status span { display:none; }
+  .top .status { padding:5px; }
+  .sidebar { display:none; }
+  .sidebar.show-mobile { display:flex; position:fixed; top:60px; bottom:30px; left:0; z-index:5; width:min(310px,88vw); box-shadow:12px 0 40px #0008; }
+  .footer span:nth-child(3) { display:none; }
+  .code-line { grid-template-columns:3.5em 1fr; }
+}
+
+</style></head><body><div class="shell"><header class="top"><div class="logo">Q</div><div><div class="brand">Qwen Dev Studio <span style="color:var(--accent)">Pro</span></div><div class="version">CODE WORKSPACE</div></div><div class="spacer"></div><button id="topProject" class="outline">Проект</button><button id="topExplorer" class="outline" aria-expanded="false" aria-controls="studioSidebar">Файлы</button><button id="topLog" class="outline">Журнал</button><div class="status" id="status" data-state="offline"><i class="dot"></i><span id="statusText">Подключение</span></div></header><aside class="sidebar" id="studioSidebar" aria-label="Проводник и команды"><div><div class="project"><strong id="projectName">Проект</strong><small id="projectPath">—</small><button id="choose">Открыть проект</button></div></div>
+<section class="workspace-explorer" aria-labelledby="explorerHeading">
+  <div class="workspace-head">
+    <h2 id="explorerHeading">Проводник</h2>
+    <button id="refreshTree" class="outline" type="button" title="Обновить проводник" aria-label="Обновить проводник">↻</button>
+  </div>
+  <form class="workspace-search" id="workspaceSearch" role="search">
+    <input id="workspaceQuery" type="search" maxlength="120" placeholder="Поиск по файлам" aria-label="Запрос поиска по файлам">
+    <button class="outline" id="searchFiles" type="submit">Найти</button>
+    <div class="workspace-search-actions">
+      <select id="workspaceMode" aria-label="Область поиска">
+        <option value="name">По имени</option>
+        <option value="text">В коде</option>
+      </select>
+      <button id="clearSearch" class="outline hidden" type="button">К дереву</button>
+    </div>
+  </form>
+  <p id="explorerStatus" role="status"></p>
+  <div id="fileTree" class="file-tree" aria-label="Файлы проекта"></div>
+</section>
+<details class="engine-menu">
+  <summary>Команды движка</summary>
+  <div class="engine-options">
+  <div><div class="section-title">РАБОЧАЯ ОБЛАСТЬ</div><nav class="nav"><button class="active" id="chatNav"><span>◈</span>Диалог</button><button id="history"><span>◷</span>История</button><button data-cmd="/files"><span>▤</span>Список файлов движка</button><button data-cmd="/inspect"><span>⌘</span>Инспектор</button><button data-cmd="/task-status"><span>☷</span>Задачи</button></nav></div><div><div class="section-title">ИНТЕЛЛЕКТ</div><nav class="nav"><button data-cmd="/memory"><span>◉</span>Память</button><button data-cmd="/skills"><span>✦</span>Навыки</button><button data-cmd="/rag-index"><span>▦</span>Индекс RAG</button><button data-cmd="/rag-status"><span>◎</span>Статус RAG</button></nav></div><div><div class="section-title">ПРОВЕРКИ</div><nav class="nav"><button data-cmd="/index"><span>↻</span>Индекс файлов</button><button data-cmd="/project-check"><span>✓</span>Проверить проект</button><button data-cmd="/develop-continue"><span>▷</span>Продолжить</button><button data-cmd="/undo"><span>↶</span>Откат</button><button data-cmd="/recover"><span>↻</span>Восстановить правки</button></nav></div></div></details><button id="shutdown" class="outline">Остановить Studio</button></aside>
+<main class="main" id="mainView" data-pane="chat">
+  <div class="workspace-bar" id="workspaceBar" role="tablist" aria-label="Рабочая область">
+    <button id="chatPaneButton" role="tab" aria-selected="true" aria-controls="chatPanel">Диалог</button>
+    <button id="codePaneButton" role="tab" aria-selected="false" aria-controls="codePanel" tabindex="-1">Код</button>
+  </div>
+  <section id="chatPanel" class="chat-panel" role="tabpanel" aria-labelledby="chatPaneButton">
+    <div class="heading"><h1>Рабочая сессия</h1><p>Qwen 4B · Локальные инструменты · Семантический контекст</p></div><div class="chat" id="chat"><div class="welcome" id="welcome"><div class="eyebrow">YOUR LOCAL AI WORKSPACE</div><h2>От идеи к рабочему коду.</h2><p>Анализируй проекты, исследуй архитектуру и создавай изменения с проверкой на каждом этапе.</p><div class="suggestions"><button data-fill="Проанализируй архитектуру проекта. Не изменяй файлы."><strong>◈ Аудит проекта</strong><small>Изучи структуру и реальные проблемы</small></button><button data-fill="Составь план улучшения проекта. Не изменяй файлы."><strong>☷ План разработки</strong><small>Разбей задачу на понятные шаги</small></button><button data-fill="Объясни назначение основных файлов проекта."><strong>◎ Исследовать код</strong><small>Найди релевантные исходники</small></button><button data-fill="Предложи план и внеси правку для задачи "><strong>✦ Разработка</strong><small>Подготовь изменения с приёмкой</small></button></div></div></div>
+  </section>
+  <section id="codePanel" class="code-pane hidden" role="tabpanel" aria-labelledby="codePaneButton">
+    <div id="codeTabs" class="code-tabs" role="group" aria-label="Открытые файлы"></div>
+    <div class="code-toolbar"><span id="codePath">Предпросмотр</span><span id="codeMeta"></span></div>
+    <div id="codeScroll" class="code-scroll" tabindex="0" role="region" aria-label="Исходный код"></div>
+  </section>
+  <div class="composer-area"><div id="thinking" class="thinking hidden"><i></i><span>Движок выполняет задачу</span><button id="stopAgent" class="outline hidden" type="button">Остановить задачу</button></div><div id="approval" class="approval hidden"><strong>Требуется подтверждение</strong><p id="question"></p><small>Проверь код и diff в журнале. Запуск Node не изолирован от ОС.</small><div class="actions"><button id="reviewLog" class="reviewbtn">Просмотреть код</button><button id="no" class="outline">Отклонить</button><button id="yes" class="primary">Подтвердить</button></div></div><div class="composer"><textarea id="input" placeholder="Опиши задачу или задай вопрос…"></textarea><div class="tools"><select id="mode" aria-label="Режим"><option>Agent</option><option>Ask</option><option>Plan</option><option>Debug</option><option>Deep</option><option>Auto</option><option>Fast</option><option>Standard</option><option>Extended</option></select><small>Ctrl + Enter</small><div class="spacer"></div><button id="send" class="primary">Отправить ↑</button></div></div></div></main><aside class="right"><div class="right-head"><h2>Активность движка</h2><small>Фактические события текущей сессии</small></div><div class="metrics"><div class="metric"><b id="toolsCount">0</b><small>Вызовы инструментов</small></div><div class="metric"><b id="tokenCount">—</b><small>Токены последнего запроса</small></div></div><div class="tabs"><button id="allTab" class="active">Журнал</button><button id="diffTab">Изменения</button><button id="copyLog">Копия</button></div><div id="log" class="log"></div></aside><footer class="footer"><span>● LOCAL SESSION</span><span>Engine 0.8.9</span><span>Контекст: по настройкам LM Studio</span><div class="spacer"></div><span>Studio Pro · Native Agent Preview</span></footer></div><div id="toast" class="toast hidden" role="alert"></div><dialog id="projectDialog"><h2>Открыть проект</h2><p class="muted">Укажи абсолютный путь к локальной папке.</p><input id="projectInput" placeholder="D:\\AI\\QDE-TestProject"><div class="dialog-actions"><button id="projectCancel">Отмена</button><button id="projectApply" class="primary">Открыть</button></div></dialog><dialog id="historyDialog"><h2>История проекта</h2><div id="historyBody"></div><button id="historyClose" class="outline">Закрыть</button></dialog><dialog id="wideLogDialog" class="wide-log"><div style="display:flex;align-items:center;gap:8px"><h2>Рабочий журнал</h2><div class="spacer"></div><button id="wideAll" class="outline">Весь вывод</button><button id="wideDiff" class="outline">Diff</button></div><div id="wideLogBody"></div><div class="dialog-actions"><button id="wideCopy" class="outline">Копировать</button><button id="wideClose" class="primary">Закрыть</button></div></dialog><script>
+'use strict';const $=id=>document.getElementById(id);const token=location.hash.slice(1);const headers={'X-QDE-Token':token,'Content-Type':'application/json'};let last=0,state='offline',promptId=0,project='',current=null,logs=[],filter='all',toolsCount=0,tokenCount='—',busyRequest=false,polling=false,stopped=false,toastTimer;function el(tag,cls,text){let n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}function notify(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),6500)}async function api(path, data) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(path, {
+      method: data === undefined ? 'GET' : 'POST',
+      headers, body: data === undefined ? undefined : JSON.stringify(data),
+      cache:'no-store', signal:controller.signal
+    });
+    const body = response.ok ? await response.json() : await response.json().catch(() => ({}));
+    if (!response.ok) throw Error(body.error || 'HTTP ' + response.status);
+    return body;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function bottom(e){e.scrollTop=e.scrollHeight}function addMessage(role,text){$('welcome').classList.add('hidden');let wrap=el('article','message '+role),avatar=el('div','avatar',role==='user'?'Вы':'Q'),content=el('div'),name=el('div','name',role==='user'?'ВЫ':'QWEN / WORKSPACE'),body=el('div','body',text),copy=el('button','copy','Копировать');copy.onclick=()=>copyText(body.dataset.raw||body.textContent);content.append(name,body,copy);wrap.append(avatar,content);$('chat').append(wrap);while($('chat').children.length>120)$('chat').children[1].remove();bottom($('chat'));return body}async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){let a=el('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}}function inline(parent,text){let re=/(`[^`\n]+`|\*\*[^*\n]+\*\*)/g,last=0,m;while((m=re.exec(text))!==null){parent.append(document.createTextNode(text.slice(last,m.index)));let v=m[0];parent.append(el(v.startsWith('`')?'code':'strong','',v.startsWith('`')?v.slice(1,-1):v.slice(2,-2)));last=re.lastIndex}parent.append(document.createTextNode(text.slice(last)))}function formatBody(node){if(!node||node.dataset.formatted)return;let text=node.textContent;node.dataset.raw=text;node.dataset.formatted='1';node.classList.add('formatted');node.replaceChildren();let rows=text.split('\n'),i=0;while(i<rows.length){let line=rows[i];if(!line.trim()){i++;continue}let fence=line.match(/^\s*```\s*([^`]*)$/);if(fence){let lang=fence[1].trim(),code=[];i++;while(i<rows.length&&!/^\s*```\s*$/.test(rows[i]))code.push(rows[i++]);if(i<rows.length)i++;let wrap=el('div','codeblock'),head=el('div','codehead'),copy=el('button','','Копировать код'),pre=el('pre');head.append(el('span','',lang||'code'),copy);copy.onclick=()=>copyText(code.join('\n'));pre.append(el('code','',code.join('\n')));wrap.append(head,pre);node.append(wrap);continue}let h=line.match(/^(#{1,6})\s+(.+)$/);if(h){let n=el('h'+Math.min(4,Math.max(2,h[1].length+1)));inline(n,h[2]);node.append(n);i++;continue}if(/^\s*(---+|___+|\*\*\*+)\s*$/.test(line)){node.append(el('hr'));i++;continue}if(/^\s*\|.*\|\s*$/.test(line)&&i+1<rows.length&&/^\s*\|[\s:|\-]+\|\s*$/.test(rows[i+1])){let wrap=el('div','tablewrap'),table=el('table');let cells=s=>s.trim().slice(1,-1).split('|').map(x=>x.trim());let header=el('tr');for(let c of cells(line)){let th=el('th');inline(th,c);header.append(th)}let thead=el('thead');thead.append(header);table.append(thead);let tbody=el('tbody');i+=2;while(i<rows.length&&/^\s*\|.*\|\s*$/.test(rows[i])){let tr=el('tr');for(let c of cells(rows[i++])){let td=el('td');inline(td,c);tr.append(td)}tbody.append(tr)}table.append(tbody);wrap.append(table);node.append(wrap);continue}let li=line.match(/^\s*([-*+]\s+|\d+\.\s+)(.+)$/);if(li){let ordered=/^\d/.test(li[1]),list=el(ordered?'ol':'ul');while(i<rows.length){let x=rows[i].match(/^\s*([-*+]\s+|\d+\.\s+)(.+)$/);if(!x||/^\d/.test(x[1])!==ordered)break;let item=el('li');inline(item,x[2]);list.append(item);i++}node.append(list);continue}if(/^>\s?/.test(line)){let q=el('blockquote');inline(q,line.replace(/^>\s?/,''));node.append(q);i++;continue}let para=el('p');inline(para,line);node.append(para);i++}}function finishMessage(){if(current){formatBody(current);current=null}}let commandResult=null,gotAnswer=false;function isResultCommand(s){return /^\/(files|inspect|index|project-check|skills|memory|rag-index|rag-status|task-status|semantic|help|read|search|project|status|tools|verify|tasks|undo|recover)(?:\s|$)/.test(s)}function showCommandResult(){if(commandResult&&commandResult.lines.length&&!gotAnswer){let text=commandResult.lines.join('\n').trim();if(text){let body=addMessage('assistant',text);body.closest('article').classList.add('result-card');body.previousSibling.textContent='РЕЗУЛЬТАТ '+commandResult.cmd.split(' ')[0];body.dataset.raw=text;if(commandResult.cmd==='/files'&&!text.startsWith('[ERROR]')){body.replaceChildren();let files=el('div','file-grid');for(let path of text.split('\n').map(s=>s.trim()).filter(s=>s&&!s.startsWith('[')).slice(0,120)){let b=el('button','fileitem','▤  '+path);b.onclick=()=>send('/read '+path);files.append(b)}body.append(files)}else if(commandResult.cmd.startsWith('/read ')){try{let data=JSON.parse(text);if(Array.isArray(data.lines)){body.replaceChildren();let pre=el('pre','file-source',data.lines.map(x=>String(x.line).padStart(3)+'  '+x.text).join('\n')+(data.more?'\n… файл показан частично':'')+(data.truncated_line?'\n… длинная строка обрезана':''));body.append(pre)}}catch{}}}}commandResult=null}let wideFilter='all';const LOG_CHAR_LIMIT = 2_097_152;
+let logChars = 0;
+const domLogChars = new WeakMap();
+function resetOutput(box) {
+  box.replaceChildren();
+  domLogChars.set(box, 0);
+}
+function appendOutput(box, style, text, rowLimit) {
+  box.append(el('div', style, text));
+  let chars = (domLogChars.get(box) || 0) + text.length;
+  while (box.children.length > rowLimit || chars > LOG_CHAR_LIMIT) {
+    chars -= box.firstChild.textContent.length;
+    box.firstChild.remove();
+  }
+  domLogChars.set(box, chars);
+}
+function renderWide(){if(!$('wideLogDialog').open)return;let b=$('wideLogBody');resetOutput(b);for(let x of logs.filter(x=>wideFilter==='all'||x.diff))appendOutput(b,x.cls,x.text,4000);bottom(b)}function openWide(filter='all'){wideFilter=filter;if(!$('wideLogDialog').open)$('wideLogDialog').showModal();renderWide()}function clearSession(){for(let n of [...$('chat').children])if(n.id!=='welcome')n.remove();$('welcome').classList.remove('hidden');current=null;commandResult=null;gotAnswer=false;logs=[];logChars=0;toolsCount=0;tokenCount='—';$('toolsCount').textContent=0;$('tokenCount').textContent='—';renderLogs();renderWide()}function renderLogs(){let box=$('log');resetOutput(box);let selected=filter==='all'?logs:logs.filter(x=>x.diff);for(let x of selected.slice(-1800))appendOutput(box,x.cls,x.text,1800);bottom(box)}let inDiff=false;function logLine(text){if(text.startsWith('--- before/'))inDiff=true;if(inDiff&&(/^\[(SELF-CORRECT|TASK|EDIT|INFO|ERROR|TEST|GEN)\]/.test(text)||text.startsWith('Run the reviewed')))inDiff=false;let cls=text.startsWith('[ERROR]')?'error':text.startsWith('+')?'plus':text.startsWith('-')?'minus':/^\[(OK|SUCCESS)\]/.test(text)||text.startsWith('APPLIED')?'ok':/^\[(AGENTS|DEVELOP|EDIT|RAG|TASK|SELF-CORRECT)\b/.test(text)?'phase':'';logs.push({text,cls,diff:inDiff});logChars+=text.length;while(logs.length>4000||logChars>LOG_CHAR_LIMIT)logChars-=logs.shift().text.length;if(text.startsWith('[TOOL] '))$('toolsCount').textContent=++toolsCount;let m=text.match(/\[USAGE\] Last request tokens: (\d+)/);if(m)$('tokenCount').textContent=tokenCount=m[1];if(filter==='all'||inDiff){appendOutput($('log'),cls,text,1800);bottom($('log'))}if($('wideLogDialog').open){let b=$('wideLogBody');if(wideFilter==='all'||inDiff){appendOutput(b,cls,text,4000);bottom(b)}}}function onEvent(e){if(e.kind==='reset'){clearSession();inDiff=false;return}if(e.kind==='user'){finishMessage();gotAnswer=false;commandResult=isResultCommand(e.value)?{cmd:e.value,lines:[],chars:0}:null;addMessage('user',e.value);return}if(e.kind==='decision'){logLine('APPROVAL > '+e.value);return}if(e.kind==='prompt'){finishMessage();if(e.value==='YOU >')showCommandResult();else logLine(e.value);return}if(e.kind==='exit'){finishMessage();showCommandResult();logLine('Engine stopped: '+e.value);return}if(e.kind!=='log')return;let t=e.value;logLine(t);let m=t.match(/^(QWEN|RAG|PLAN|REVIEWED PLAN)\s*>\s?(.*)$/);if(m){finishMessage();gotAnswer=true;current=addMessage('assistant',m[2]);return}if(commandResult&&commandResult.lines.length<4000&&commandResult.chars+t.length<LOG_CHAR_LIMIT){commandResult.lines.push(t);commandResult.chars+=t.length;}if(current){if(/^\[(INFO|ERROR|HTTP|GEN|TOOLS|USAGE|CONTEXT|AGENTS|DEVELOP|CHECKPOINT)\]/.test(t)){finishMessage();return}if(current.textContent.length+t.length>131072){current.textContent+='\nПродолжение в журнале.';finishMessage();return}current.textContent+='\n'+t;bottom($('chat'))}}let shutdownRequested = false;
+let cancelAsked = false;
+let agentId = null;
+$('stopAgent').onclick=async()=>{if(cancelAsked)return;cancelAsked=true;$('stopAgent').disabled=true;if(!await action('/agent/cancel',{workspace:workspaceId,id:agentId})){cancelAsked=false;$('stopAgent').disabled=false}};
+function showStopped() {
+  stopped = true;
+  setWorkspace('');
+  $('approval').classList.add('hidden');
+  $('thinking').classList.add('hidden');
+  $('status').dataset.state = 'offline';
+  $('statusText').textContent = 'Studio остановлена';
+  for (const id of ['choose','topProject','shutdown','send','yes','no','history']) $(id).disabled = true;
+  for (const button of document.querySelectorAll('[data-cmd]')) button.disabled = true;
+}
+function applyState(s){shutdownRequested ||= s.stopping;switchDraft(s.project||'');setWorkspace(s.workspace||'');state=s.state;promptId=s.prompt_id;project=s.project||'';$('projectPath').textContent=project||'—';$('projectName').textContent=project.split(/[\\/]/).filter(Boolean).pop()||'Проект';$('status').dataset.state=state;$('statusText').textContent=({ready:'Готов к работе',busy:'Выполняется',approval:'Подтверждение',starting:'Подключение',closing:'Остановка',offline:'Не подключён'})[state]||state;if(s.stop_slow&&state==='closing')$('statusText').textContent='Остановка · ожидание движка';let ready=state==='ready'&&!busyRequest&&!shutdownRequested;for(let b of document.querySelectorAll('[data-cmd]'))b.disabled=!ready;$('send').disabled=!ready;$('history').disabled=!ready;for(let id of ['choose','topProject'])$(id).disabled=busyRequest||shutdownRequested||!['ready','offline'].includes(state);$('shutdown').disabled=busyRequest||shutdownRequested||!['starting','ready','offline','closing'].includes(state);$('approval').classList.toggle('hidden',state!=='approval');$('thinking').classList.toggle('hidden',state!=='busy'&&state!=='starting');$('stopAgent').classList.toggle('hidden',state!=='busy'||!s.native_active);agentId=s.native_id;$('stopAgent').disabled=busyRequest||cancelAsked;if(state==='ready'||state==='offline')cancelAsked=false;$('question').textContent=s.review_incomplete && state==='approval' ? 'Часть вывода недоступна. Отклоните действие и повторите задачу меньшего объёма.\n' + (s.prompt||'') : (s.prompt||'');$('yes').disabled=busyRequest||s.review_incomplete||!String(s.prompt).toLowerCase().endsWith('[yes/no]');$('no').disabled=busyRequest;if(s.stopping&&state==='offline')showStopped()}async function poll(){if(polling||stopped)return;polling=true;try{let s=await api('/state?after='+last);if(s.gap){clearSession();logLine('[INFO] Older live events omitted');}for(let e of s.events){onEvent(e);last=e.id}applyState(s)}catch(e){$('statusText').textContent=shutdownRequested?'Остановка · нет связи':'Нет связи';$('status').dataset.state='offline';$('send').disabled=true;for(let b of document.querySelectorAll('[data-cmd]'))b.disabled=true;$('yes').disabled=true;$('no').disabled=true}finally{polling=false}}async function action(path,data){if(busyRequest)return false;busyRequest=true;for(let id of ['send','yes','no','choose','topProject','shutdown'])$(id).disabled=true;try{const result=await api(path,data);if(path==='/shutdown'){shutdownRequested=true;if(result.complete)showStopped();else $('statusText').textContent='Остановка'}return true}catch(e){notify(e.message);return false}finally{busyRequest=false;await poll()}}async function send(text){if(state!=='ready'||busyRequest)return false;return action('/send',{workspace:workspaceId,mode:$('mode').value,text:text.replace(/[\r\n\t]+/g,' ').trim()})}async function compose(){await sendDraft()}$('send').onclick=compose;$('input').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();compose()}};for(let b of document.querySelectorAll('[data-cmd]'))b.onclick=()=>send(b.dataset.cmd);for(let b of document.querySelectorAll('[data-fill]'))b.onclick=()=>{$('input').value=b.dataset.fill;$('input').focus()};$('topLog').onclick=()=>openWide();$('reviewLog').onclick=()=>openWide();$('wideAll').onclick=()=>{wideFilter='all';renderWide()};$('wideDiff').onclick=()=>{wideFilter='diff';renderWide()};$('wideCopy').onclick=()=>copyText(logs.filter(x=>wideFilter==='all'||x.diff).map(x=>x.text).join('\n'));$('wideClose').onclick=()=>$('wideLogDialog').close();$('yes').onclick=()=>action('/approve',{workspace:workspaceId,value:'yes',prompt_id:promptId});$('no').onclick=()=>action('/approve',{workspace:workspaceId,value:'no',prompt_id:promptId});function openProject(){$('projectInput').value=project;$('projectDialog').showModal()}$('choose').onclick=openProject;$('topProject').onclick=openProject;$('projectCancel').onclick=()=>$('projectDialog').close();$('projectApply').onclick=async()=>{if(await action('/project',{project:$('projectInput').value}))$('projectDialog').close()};$('history').onclick=showHistory;$('historyClose').onclick=()=>$('historyDialog').close();$('chatNav').onclick=()=>setPane('chat',true);$('allTab').onclick=()=>{filter='all';$('allTab').classList.add('active');$('diffTab').classList.remove('active');renderLogs()};$('diffTab').onclick=()=>{filter='diff';$('diffTab').classList.add('active');$('allTab').classList.remove('active');renderLogs()};$('copyLog').onclick=()=>copyText(logs.filter(x=>filter==='all'||x.diff).map(x=>x.text).join('\n'));$('shutdown').onclick=async()=>{if(confirm('Остановить локальный движок и Studio?')){await action('/shutdown',{})}};
+
+const codeLabels = {
+  python:'PY', javascript:'JS', typescript:'TS', markup:'<>', css:'#', json:'{}',
+  markdown:'MD', powershell:'PS', shell:'$_', yaml:'YML', toml:'TOM', c:'C', cpp:'C++',
+  csharp:'C#', java:'JV', kotlin:'KT', go:'GO', rust:'RS', ruby:'RB', php:'PHP', sql:'SQL', swift:'SW'
+};
+const commonKeywords = 'class|function|let|const|var|return|if|else|for|while|break|continue|new|import|export|from|as|try|catch|finally|throw|public|private|protected|static|async|await|switch|case|default|struct|enum|interface|type|using|true|false|null|undefined|package|func|fn|impl|match|mut|use|in|extends|implements|declare|namespace|readonly';
+const languageKeywords = {
+  python:'and|as|assert|async|await|break|class|continue|def|del|elif|else|except|False|finally|for|from|global|if|import|in|is|lambda|None|nonlocal|not|or|pass|raise|return|True|try|while|with|yield|match|case',
+  json:'true|false|null', yaml:'true|false|null|yes|no', toml:'true|false',
+  sql:'SELECT|FROM|WHERE|UPDATE|INSERT|INTO|VALUES|DELETE|CREATE|TABLE|DROP|JOIN|LEFT|RIGHT|INNER|ON|GROUP|ORDER|BY|LIMIT|ASC|DESC|AS|AND|OR|NOT|NULL|DISTINCT',
+  powershell:'function|param|if|else|elseif|switch|foreach|for|while|try|catch|finally|throw|return|begin|process|end',
+  shell:'if|then|else|elif|fi|for|while|do|done|case|esac|function|export|local|return|in',
+  css:'important|inherit|initial|unset|none'
+};
+const cStyle = new Set(['javascript','typescript','json','css','c','cpp','csharp','java','kotlin','go','rust','php','swift']);
+const hashStyle = new Set(['python','powershell','shell','yaml','toml','ruby','php']);
+const patterns = new Map();
+const files = new Map();
+const drafts = new Map();
+let workspaceId = '', activeFile = '', currentPane = 'chat', treeView = 0, fileView = 0, searchView = 0;
+
+function workspaceGet(route, fields = {}) {
+  return api('/workspace/' + route + '?' + new URLSearchParams({workspace:workspaceId, ...fields}));
+}
+
+function setPane(pane, focus = false) {
+  currentPane = pane;
+  $('mainView').dataset.pane = pane;
+  $('chatPanel').classList.toggle('hidden', pane !== 'chat');
+  $('codePanel').classList.toggle('hidden', pane !== 'code');
+  for (const [name, id] of [['chat', 'chatPaneButton'], ['code', 'codePaneButton']]) {
+    $(id).setAttribute('aria-selected', String(name === pane));
+    $(id).tabIndex = name === pane ? 0 : -1;
+  }
+  if (pane === 'chat') bottom($('chat'));
+  if (focus) $(pane === 'chat' ? 'chatPaneButton' : 'codePaneButton').focus();
+}
+
+function setMobileExplorer(open) {
+  $('studioSidebar').classList.toggle('show-mobile', open);
+  $('topExplorer').setAttribute('aria-expanded', String(open));
+}
+
+
+function switchDraft(nextProject) {
+  if (!project || nextProject === project) return;
+  const input = $('input');
+  if (input.value) drafts.set(project, input.value);
+  else drafts.delete(project);
+  input.value = drafts.get(nextProject) || '';
+}
+
+async function sendDraft() {
+  const input = $('input');
+  const original = input.value;
+  const origin = project;
+  const text = original.trim();
+  if (!text || !await send(text)) return;
+  if (project === origin && input.value === original) input.value = '';
+  if (drafts.get(origin) === original) drafts.delete(origin);
+}
+
+async function showHistory() {
+  const workspace = workspaceId;
+  try {
+    const data = await api('/history?' + new URLSearchParams({workspace}));
+    if (!workspace || workspaceId !== workspace) return;
+    const rows = data.rows.map(([user, answer]) => el('div', 'history-item', 'ВЫ > ' + user + '\n\nQWEN > ' + answer));
+    $('historyBody').replaceChildren(...rows);
+    if (!$('historyDialog').open) $('historyDialog').showModal();
+  } catch (error) {
+    if (workspaceId === workspace) notify(error.message);
+  }
+}
+
+function setWorkspace(id) {
+  if (id === workspaceId) return;
+  workspaceId = id;
+  if ($('historyDialog').open) $('historyDialog').close();
+  $('historyBody').replaceChildren();
+  files.clear();
+  activeFile = '';
+  fileView++;
+  $('workspaceSearch').reset();
+  renderTabs();
+  showCodeNotice('Откройте файл в проводнике', 'Код доступен для чтения и выделения.');
+  refreshTree();
+}
+
+function syncSelection() {
+  for (const row of $('fileTree').querySelectorAll('.tree-file')) {
+    row.setAttribute('aria-current', String(row.dataset.path === activeFile));
+  }
+}
+
+function treeNote(text) {
+  return el('div', 'tree-note', text);
+}
+
+function refreshTree() {
+  const version = ++treeView;
+  searchView++;
+  $('fileTree').replaceChildren();
+  $('clearSearch').classList.add('hidden');
+  for (const id of ['refreshTree','workspaceQuery','workspaceMode','searchFiles']) $(id).disabled = !workspaceId;
+  $('explorerStatus').textContent = workspaceId ? 'Загрузка…' : 'Откройте проект для просмотра.';
+  if (workspaceId) loadFolder('', $('fileTree'), 0, version);
+}
+
+async function loadFolder(path, target, depth, version, offset = 0) {
+  try {
+    const data = await workspaceGet('list', {path, offset});
+    if (version !== treeView || !target.isConnected) return;
+    if (!path) $('explorerStatus').textContent = '';
+    for (const entry of data.entries) {
+      if (entry.kind === 'directory') {
+        const details = el('details');
+        const summary = el('summary');
+        summary.style.setProperty('--depth', depth);
+        const icon = el('span', 'folder-glyph', '▰');
+        icon.setAttribute('aria-hidden', 'true');
+        summary.append(icon, el('span', '', entry.name));
+        const children = el('div');
+        details.append(summary, children);
+        details.addEventListener('toggle', function loadOnce() {
+          if (!details.open) return;
+          details.removeEventListener('toggle', loadOnce);
+          children.append(treeNote('Загрузка…'));
+          loadFolder(entry.path, children, depth + 1, version);
+        });
+        target.append(details);
+      } else {
+        const row = el('button', 'tree-file');
+        row.style.setProperty('--depth', depth);
+        row.dataset.path = entry.path;
+        row.title = entry.path;
+        row.setAttribute('aria-current', String(entry.path === activeFile));
+        const extension = entry.name.split('.').pop().slice(0,3).toUpperCase();
+        const icon = el('span', 'file-glyph', extension);
+        icon.setAttribute('aria-hidden', 'true');
+        row.append(icon, el('span', '', entry.name));
+        row.onclick = () => openFile(entry.path);
+        target.append(row);
+      }
+    }
+    if (offset === 0) target.querySelector(':scope > .tree-note')?.remove();
+    if (!data.entries.length && offset === 0) target.append(treeNote('Нет доступных файлов.'));
+    if (data.next !== null) {
+      const more = el('button', 'tree-more outline', 'Показать ещё');
+      more.onclick = () => {
+        more.remove();
+        loadFolder(path, target, depth, version, data.next);
+      };
+      target.append(more);
+    } else if (data.truncated) {
+      target.append(treeNote('Показана часть содержимого папки.'));
+    }
+  } catch (error) {
+    if (version !== treeView || !target.isConnected) return;
+    if (!path) $('explorerStatus').textContent = error.message;
+    else target.replaceChildren(treeNote(error.message));
+  }
+}
+
+async function searchWorkspace(event) {
+  event.preventDefault();
+  const query = $('workspaceQuery').value.trim();
+  const mode = $('workspaceMode').value;
+  if (!query) {
+    refreshTree();
+    return;
+  }
+  const version = ++searchView;
+  treeView++;
+  $('fileTree').replaceChildren();
+  $('clearSearch').classList.remove('hidden');
+  $('explorerStatus').textContent = 'Поиск…';
+  try {
+    const data = await workspaceGet('search', {q:query, mode});
+    if (version !== searchView) return;
+    $('explorerStatus').textContent = data.results.length
+      ? 'Совпадений: ' + data.results.length + (data.truncated ? ' · поиск ограничен' : '')
+      : (data.truncated ? 'В просмотренных файлах совпадений нет.' : 'Совпадений нет.');
+    for (const item of data.results) {
+      const button = el('button', 'search-result');
+      button.append(el('span', '', item.path + (item.line ? ':' + item.line : '')));
+      if (item.preview) button.append(el('small', '', item.preview));
+      button.onclick = () => openFile(item.path, item.line);
+      $('fileTree').append(button);
+    }
+  } catch (error) {
+    if (version === searchView) $('explorerStatus').textContent = error.message;
+  }
+}
+
+function renderTabs() {
+  $('codeTabs').replaceChildren();
+  for (const path of files.keys()) {
+    const current = path === activeFile;
+    const tab = el('div', 'file-tab' + (current ? ' is-active' : ''));
+    const name = el('button', 'tab-name', path.split('/').pop());
+    name.title = path;
+    name.setAttribute('aria-pressed', String(current));
+    name.onclick = () => openFile(path, undefined, true);
+    const close = el('button', 'close-tab', '×');
+    close.title = 'Закрыть ' + path;
+    close.setAttribute('aria-label', close.title);
+    close.onclick = () => closeFile(path);
+    tab.append(name, close);
+    $('codeTabs').append(tab);
+  }
+  syncSelection();
+}
+
+function closeFile(path) {
+  const paths = [...files.keys()];
+  files.delete(path);
+  if (path === activeFile) {
+    const index = paths.indexOf(path);
+    const next = paths[index + 1] || paths[index - 1];
+    if (next) {
+      openFile(next, undefined, true);
+      return;
+    }
+    activeFile = '';
+    fileView++;
+    showCodeNotice('Откройте файл в проводнике', 'Код доступен для чтения и выделения.');
+  }
+  renderTabs();
+  const current = $('codeTabs').querySelector('.is-active .tab-name');
+  (current || $('codePaneButton')).focus();
+}
+
+function showCodeNotice(title, hint = '', path = '') {
+  $('codePath').textContent = path || 'Предпросмотр';
+  $('codePath').title = path;
+  $('codeMeta').textContent = '';
+  const content = el('p', 'code-empty');
+  content.append(el('strong', '', title));
+  if (hint) content.append(el('span', '', hint));
+  $('codeScroll').replaceChildren(content);
+}
+
+async function openFile(path, line, focusTab = false) {
+  if (!workspaceId) return;
+  if (!files.has(path) && files.size >= 12) {
+    notify('Закройте одну из 12 вкладок, чтобы открыть новый файл.');
+    return;
+  }
+  if (activeFile && files.has(activeFile) && $('codeScroll').firstElementChild?.classList.contains('code-lines')) {
+    files.get(activeFile).scroll = [$('codeScroll').scrollLeft, $('codeScroll').scrollTop];
+  }
+  if (!files.has(path)) files.set(path, {scroll:[0,0]});
+  activeFile = path;
+  const version = ++fileView;
+  setPane('code');
+  const explorerWasOpen = $('studioSidebar').classList.contains('show-mobile');
+  setMobileExplorer(false);
+  renderTabs();
+  if (focusTab || explorerWasOpen) $('codeTabs').querySelector('.is-active .tab-name')?.focus();
+  showCodeNotice('Открываем файл…', '', path);
+  try {
+    const data = await workspaceGet('file', {path});
+    if (version === fileView) renderSource(data, line, files.get(path).scroll);
+  } catch (error) {
+    if (version === fileView) showCodeNotice('Файл недоступен', error.message, path);
+  }
+}
+
+function tokenizer(language) {
+  if (patterns.has(language)) return patterns.get(language);
+  const comments = language === 'markup' ? '<!--' : language === 'python' ? '"""|\'\'\'|#.*' :
+    language === 'powershell' ? '<#|#.*' : language === 'sql' ? '/\\*|--.*' :
+    cStyle.has(language) ? '/\\*|//.*' : hashStyle.has(language) ? '#.*' : '(?!)';
+  const strings = "\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|" + String.fromCharCode(96) + '[^' + String.fromCharCode(96) + ']*' + String.fromCharCode(96);
+  const keywords = ['markup','markdown','text'].includes(language) ? '(?!)' :
+    '\\b(?:' + (languageKeywords[language] || commonKeywords) + ')\\b';
+  const operators = language === 'markup' ? '</?[A-Za-z][\\w:-]*|/?>|=' :
+    language === 'markdown' ? '^ {0,3}#{1,6}(?= )|\\*\\*|__' : '=>|==|!=|[{}()[\\];:,.=+*<>!-]';
+  const source = new RegExp('(?<comment>' + comments + ')|(?<string>' + strings +
+    ')|(?<key>' + keywords + ')|(?<number>\\b(?:0x[0-9a-fA-F]+|\\d+(?:\\.\\d+)?)\\b)|(?<operator>' + operators + ')',
+    ['sql','powershell'].includes(language) ? 'gi' : 'g');
+  patterns.set(language, source);
+  return source;
+}
+
+function highlight(code, line, language, continuation) {
+  if (language === 'text') {
+    code.textContent = line;
+    return null;
+  }
+  const tokens = tokenizer(language);
+  let offset = 0;
+  const blocks = {'/*':'*/', '<!--':'-->', '<#':'#>'};
+  while (offset < line.length) {
+    if (continuation) {
+      const end = line.indexOf(continuation.end, offset);
+      const next = end === -1 ? line.length : end + continuation.end.length;
+      code.append(el('span', 'syntax-' + continuation.kind, line.slice(offset, next)));
+      if (end === -1) return continuation;
+      continuation = null;
+      offset = next;
+    }
+    tokens.lastIndex = offset;
+    const match = tokens.exec(line);
+    if (!match) break;
+    code.append(document.createTextNode(line.slice(offset, match.index)));
+    const kind = Object.keys(match.groups).find(key => match.groups[key] !== undefined);
+    const value = match[0];
+    const triple = value === '"""' || value === "'''";
+    code.append(el('span', 'syntax-' + (triple ? 'string' : kind), value));
+    offset = tokens.lastIndex;
+    const end = kind === 'comment' && (triple ? value : blocks[value]);
+    if (end) continuation = {end, kind:triple ? 'string' : 'comment'};
+  }
+  if (offset < line.length) code.append(document.createTextNode(line.slice(offset)));
+  return continuation;
+}
+
+function renderSource(data, target, scroll) {
+  const lines = data.text.split('\n');
+  const content = el('div', 'code-lines');
+  const fragment = document.createDocumentFragment();
+  let continuation = null;
+  lines.forEach((line, index) => {
+    const number = index + 1;
+    const row = el('div', 'code-line' + (number === target ? ' is-target' : ''));
+    const gutter = el('span', 'line-no', String(number));
+    gutter.setAttribute('aria-hidden', 'true');
+    const code = el('code');
+    continuation = highlight(code, line, data.language, continuation);
+    row.append(gutter, code);
+    fragment.append(row);
+  });
+  content.append(fragment);
+  $('codePath').textContent = data.path;
+  $('codePath').title = data.path;
+  $('codeMeta').textContent = (codeLabels[data.language] || 'TXT') + ' · ' + lines.length + ' строк';
+  $('codeScroll').replaceChildren(content);
+  if (target && content.children[target - 1]) {
+    const line = content.children[target - 1];
+    $('codeScroll').scrollTo(0, (target - 1) * line.offsetHeight - $('codeScroll').clientHeight / 3);
+  } else {
+    $('codeScroll').scrollTo(...scroll);
+  }
+}
+
+$('chatPaneButton').onclick = () => setPane('chat');
+$('codePaneButton').onclick = () => setPane('code');
+$('workspaceBar').addEventListener('keydown', event => {
+  if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+  event.preventDefault();
+  const pane = event.key === 'Home' ? 'chat' : event.key === 'End' ? 'code' :
+    currentPane === 'chat' ? 'code' : 'chat';
+  setPane(pane, true);
+});
+$('topExplorer').onclick = () => setMobileExplorer(!$('studioSidebar').classList.contains('show-mobile'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('studioSidebar').classList.contains('show-mobile')) {
+    setMobileExplorer(false);
+    $('topExplorer').focus();
+  }
+});
+$('workspaceSearch').onsubmit = searchWorkspace;
+$('clearSearch').onclick = () => { $('workspaceSearch').reset(); refreshTree(); $('workspaceQuery').focus(); };
+$('refreshTree').onclick = () => {
+  $('workspaceSearch').reset();
+  refreshTree();
+  if (activeFile && currentPane === 'code') openFile(activeFile);
+};
+showCodeNotice('Откройте файл в проводнике', 'Код доступен для чтения и выделения.');
+refreshTree();
+
+poll();
+setInterval(poll,450);
+</script></body></html>
