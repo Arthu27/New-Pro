@@ -1,0 +1,844 @@
+{
+  "scope_roots": {
+    "BionicTools": "BionicTools",
+    "QwenStudioPro": "QwenStudioPro",
+    "QwenDevStudio-v04": "QwenDevStudio-v04",
+    "QwenDevEngine-v02": "QwenDevEngine-v02",
+    "staged-0.9.2": "staged-0.9.2"
+  },
+  "files": [
+    {
+      "tree": "BionicTools",
+      "path": "diagnostic_mcp.py",
+      "sha256": "35051ab71ab2bc03f8cd980c4d3c29dd16d5face5e28fe1d18dc1aa3cc16ad7b",
+      "bytes": 914,
+      "lines": 33,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v071.py",
+      "sha256": "d7f5857c6b00db2a2afce1582319e490cc03209a650462958a747385a593acb5",
+      "bytes": 4321,
+      "lines": 137,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v072.py",
+      "sha256": "3dd665fc19ead831d3e03c1f0dcd5e1fbd859b56fc7ede972ae878c6789f06de",
+      "bytes": 4392,
+      "lines": 124,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v073.py",
+      "sha256": "4f1bfd350b92f9cdfd2031de3337dea5660ac0661872d021682c453aa034597e",
+      "bytes": 4901,
+      "lines": 166,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v08.py",
+      "sha256": "5ec2917dc0de63ac2fc074c280eb5cc59ca3e5ab21581bc81ed68b0011ac42a0",
+      "bytes": 5800,
+      "lines": 207,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v081.py",
+      "sha256": "fbd574c823388793d4c8ed778353d465c3ce2e58cea6483f2e49563cf6e9185f",
+      "bytes": 3601,
+      "lines": 151,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v082.py",
+      "sha256": "2b846096bc640de8d5279dd2114fdd5845209467ee57d4bf8fef5ff3b31d828b",
+      "bytes": 4158,
+      "lines": 165,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v083.py",
+      "sha256": "e2eba546322d48998956a5aa978ff68110f2e0d2fa877b2e796e8137a5fb816a",
+      "bytes": 6895,
+      "lines": 247,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v084.py",
+      "sha256": "79c555e52f04fd2d784d29b63475850ef2745da77b0f1fac0344f228f15b0c59",
+      "bytes": 6770,
+      "lines": 274,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v0841.py",
+      "sha256": "a131332f87c2d8b7713c9d04fd28f8b21a1322c5bad0d20f335365ae2cd550e0",
+      "bytes": 4654,
+      "lines": 165,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v085.py",
+      "sha256": "22a1a178d39b025d7601faa1f7c3c16bf40a10768902754deae7b0d449873605",
+      "bytes": 5400,
+      "lines": 157,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v086.py",
+      "sha256": "55f7172e87300c0b64a4320b3ff2643b1ec0362de495f2eba3b2c093dedec23c",
+      "bytes": 4631,
+      "lines": 143,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v087.py",
+      "sha256": "7195dd1c5012b41f06a9e352eaed676a6e1cd3efc42d5f9d3c0e62d825578ec4",
+      "bytes": 7138,
+      "lines": 258,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v088.py",
+      "sha256": "1a44076ca21a1834bf131fdddaec6dd4d1f968e9c2646a4a27c55afee37244bc",
+      "bytes": 8316,
+      "lines": 306,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "install_v089.py",
+      "sha256": "d83a35b0cad842a7be9a6b08e6784ad84debe71f9434bbf2f4961a86dc8cfb97",
+      "bytes": 9049,
+      "lines": 346,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_bridge.py",
+      "sha256": "ed900dd527865932d75850bcde152e957f85819fe54e41fed1b61e9f88bf5d5f",
+      "bytes": 5665,
+      "lines": 192,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_chat.py",
+      "sha256": "7c6b60ffff361b71b65e852ebfa2ec5f124f11214808414721799e78ff3a8a8b",
+      "bytes": 21787,
+      "lines": 664,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_pro.html",
+      "sha256": "b8fdde44be8012e41ab794c8566974f7734cdda92d09d50b5508c8d2fba928c4",
+      "bytes": 30031,
+      "lines": 7,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_pro.py",
+      "sha256": "81a9864006402bdb5ec83953f220ce1db4aef2dee5ddadec982d2d0dd91c153a",
+      "bytes": 9837,
+      "lines": 203,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_studio.py",
+      "sha256": "3f2206fe845ced8ed5ec950836718f366814c1d61093a1ac3fdf95d55861a868",
+      "bytes": 13484,
+      "lines": 236,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v05.py",
+      "sha256": "87e6730d9c9e55d136c7be16023511197d8feabd1831cfaabff51fdc83e90184",
+      "bytes": 24096,
+      "lines": 512,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v052.py",
+      "sha256": "8284e5d9872412dbb137ea582c4095520d1c901872ab65e9f51910f40c1f1911",
+      "bytes": 27458,
+      "lines": 573,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v06.py",
+      "sha256": "48131e321d226ff0b7309d2d1875063cc52bd20e93fec79de6406e8f3c1349f2",
+      "bytes": 37935,
+      "lines": 755,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v061.py",
+      "sha256": "1395dd3a8572509414d2a6a4bc0c9ee084f0058b7761b2de44f653a6c6e7327d",
+      "bytes": 44033,
+      "lines": 842,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v07.py",
+      "sha256": "189222033c319b73ac7af3e1fb813a837170055d898401742bce8581c32dab2e",
+      "bytes": 47441,
+      "lines": 912,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v071.py",
+      "sha256": "3451bc81e78dc2417d8a6318138c6ab764073c1f97b41dd071fdae009df62dcf",
+      "bytes": 46724,
+      "lines": 909,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v072.py",
+      "sha256": "3adfaadefed9624dd81fb0a42dec17444c15f94e4be8c79e7410b78b826ba00f",
+      "bytes": 49887,
+      "lines": 975,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v073.py",
+      "sha256": "873f4b1d7d7abc0175dafbd2358cdc0cd1ac718e9126502c9f1cf4f38d114b13",
+      "bytes": 53509,
+      "lines": 1089,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v08.py",
+      "sha256": "49b059d29cabecfa59b4573d8e6d80fe25d8fd98b4f35b977b19162de06fd3cb",
+      "bytes": 58408,
+      "lines": 1247,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v081.py",
+      "sha256": "da3e8833b018fd1cdcbd18462a3eb622938c7ed646639de8801cd850c1904ff8",
+      "bytes": 60751,
+      "lines": 1337,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v082.py",
+      "sha256": "0be46fb3fa19218ba6e0bf72aa0dac2a9d0e8bfe13b3bfa61cc98644c1f51f7b",
+      "bytes": 63370,
+      "lines": 1437,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v083.py",
+      "sha256": "617a56da76a45b46fa2d16d739f123f3268bb4ff2f62ebd4e9a0c18facfa6d9f",
+      "bytes": 69151,
+      "lines": 1628,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v084.py",
+      "sha256": "dd7db655be7a9c9849f1050c945575e6348328ec2c2c16176cb8722bbb13d298",
+      "bytes": 74406,
+      "lines": 1829,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v0841.py",
+      "sha256": "ef71c5a27b67584b70a0e9e788a0217757d2b77c31daca427ba202f7928062bd",
+      "bytes": 77623,
+      "lines": 1930,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v085.py",
+      "sha256": "d1063ec4728f58c180f9a62d7f8ea8ecf084366ec20645f3570a2896ec69ba4e",
+      "bytes": 80605,
+      "lines": 2019,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v086.py",
+      "sha256": "a06093474c7c110d66dab17db1ff9867ce3bad0c7975b174581d2bd784511f4f",
+      "bytes": 83892,
+      "lines": 2104,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v087.py",
+      "sha256": "6899fd84bb99be40332d106e08bb0d4189d71fc775c2dedfe80f320f51d89c2f",
+      "bytes": 89831,
+      "lines": 2303,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v088.py",
+      "sha256": "d48a27ffe21ff3183d6883e3081b41d5148993ecb6e7f588d1437424f4b3d53f",
+      "bytes": 96958,
+      "lines": 2551,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "qwen_v089.py",
+      "sha256": "84447ae61339bf696060071eda2d2e1f8c47359bca2c169164e907a273c85779",
+      "bytes": 102805,
+      "lines": 2765,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "server.py",
+      "sha256": "116d97228a355c6b21929f5d8e473c4b7a1afcfd3112cb27066350cc5a198840",
+      "bytes": 2396,
+      "lines": 99,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "test_mcp.py",
+      "sha256": "c705b748c2b3d9a3716ae52901492a3159309a523f35b68e13cc3cffc8bec6c9",
+      "bytes": 1542,
+      "lines": 51,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "test_repair.py",
+      "sha256": "68ca99c2c88c3023c1e13a2396abdfab5a8ae8781c2500dfe212f549b9a78067",
+      "bytes": 2511,
+      "lines": 125,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "BionicTools",
+      "path": "verify.py",
+      "sha256": "0df4f8ac67c1f2540206b33aa4155bf10f5756dc36c8297185cb7da7890948d4",
+      "bytes": 1696,
+      "lines": 65,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenStudioPro",
+      "path": "install.ps1",
+      "sha256": "2280384d9b005f00130903b2bfd31ae64f905b53f7987aa3a17d73b3e691e253",
+      "bytes": 1381,
+      "lines": 25,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenStudioPro",
+      "path": "qwen_pro.html",
+      "sha256": "b8fdde44be8012e41ab794c8566974f7734cdda92d09d50b5508c8d2fba928c4",
+      "bytes": 30031,
+      "lines": 7,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenStudioPro",
+      "path": "qwen_pro.py",
+      "sha256": "81a9864006402bdb5ec83953f220ce1db4aef2dee5ddadec982d2d0dd91c153a",
+      "bytes": 9837,
+      "lines": 203,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "benchmark.py",
+      "sha256": "78afc6d2465524ea0b94515d1befd9d1b5ef57a72e2cf1998d4593137b7d5a16",
+      "bytes": 4022,
+      "lines": 62,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "checks.py",
+      "sha256": "f5749d38be80f4757a273f6b26a7149bf6e6c1f5df9a57b3c3f954d66428bc88",
+      "bytes": 7797,
+      "lines": 126,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "dev_engine.py",
+      "sha256": "9bcda9965d11c8638bf349a940df174a95442b7bf88fcabfcdb91ce35a554773",
+      "bytes": 38304,
+      "lines": 541,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "engine.py",
+      "sha256": "db4c5cd97eb251c2dafe5cfaaf8397cc3d4a534bc9b0d9e1710555b8235ed93f",
+      "bytes": 24203,
+      "lines": 381,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "gui.py",
+      "sha256": "972b5eca57b16aeef08398247e01ab0b63c6940c2fe21d222257e55d829ab83c",
+      "bytes": 34812,
+      "lines": 343,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "memory.py",
+      "sha256": "a7dcbef50cebf4e44260a36f5959ecf755665ae803aa91c87254a54bdde08f35",
+      "bytes": 4138,
+      "lines": 82,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "research.py",
+      "sha256": "3e6eeff1b51771bb8184e3af7408539b825b2c3e6e4b41fd0d5626bc3a04bd16",
+      "bytes": 5320,
+      "lines": 94,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "selftest.py",
+      "sha256": "622e5cf1058a2a294b6c22f10b3d76fb056b2b3c878b903e8ec22487afb5117a",
+      "bytes": 1033,
+      "lines": 25,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "Start-QDE.cmd",
+      "sha256": "2087c43177d123ae29012ed9b6fe2b114a067dd6cd84375d13370f2e51504c90",
+      "bytes": 194,
+      "lines": 8,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "Start-QDE.ps1",
+      "sha256": "d1a8f6c6ded376f9d809766aebacda19f3ac4b19f3c8f3d9e401e8613f50bab6",
+      "bytes": 851,
+      "lines": 14,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "token_budget.py",
+      "sha256": "adebf840648ad7cf16d374c8c0b54e430e202647bac9d6b5f9d216de879a31f2",
+      "bytes": 2796,
+      "lines": 79,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "ui_client.py",
+      "sha256": "d3814dccd70bf00c59cb69d9441b71b8e2be4ba4a27d848d9db5b60b07610e95",
+      "bytes": 5352,
+      "lines": 75,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "tests/gui_smoke.py",
+      "sha256": "06d67fb88d4a14a2ba3d0ca4642fb1ed28201e8200abc0031d69eeb2aecec1a5",
+      "bytes": 4436,
+      "lines": 63,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "tests/test_budget.py",
+      "sha256": "579996b44720981659baa9901bff6588cb9522b1738ef6d087e280c122807880",
+      "bytes": 8084,
+      "lines": 103,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "tests/test_engine.py",
+      "sha256": "40cc17642daacd35c43a996e9a6dc7f141ae6f7771dcf369d344451236e6bc4b",
+      "bytes": 6994,
+      "lines": 106,
+      "screening_candidates": [
+        42,
+        101
+      ],
+      "python_syntax": "ok",
+      "backup_verified": false
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "tests/test_ui_client.py",
+      "sha256": "f04495d1b25fbb9a3d85bb75fc69872183293456abe7408e1a31291d388d7eac",
+      "bytes": 6084,
+      "lines": 81,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevStudio-v04",
+      "path": "tests/test_v2.py",
+      "sha256": "376c8b9953b2559bd71b4875df637402f73381ef8866c5dadce27bcd9ca61b03",
+      "bytes": 19994,
+      "lines": 239,
+      "screening_candidates": [
+        38,
+        48,
+        146
+      ],
+      "python_syntax": "ok",
+      "backup_verified": false
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "benchmark.py",
+      "sha256": "78afc6d2465524ea0b94515d1befd9d1b5ef57a72e2cf1998d4593137b7d5a16",
+      "bytes": 4022,
+      "lines": 62,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "checks.py",
+      "sha256": "f5749d38be80f4757a273f6b26a7149bf6e6c1f5df9a57b3c3f954d66428bc88",
+      "bytes": 7797,
+      "lines": 126,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "dev_engine.py",
+      "sha256": "5831b1e465682f75668a348b62e61acfba78794a7c5be79a9e327d6125727895",
+      "bytes": 27417,
+      "lines": 398,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "engine.py",
+      "sha256": "1a0b368c176ff960569642c6234c4bd23e4103a56568fe0c0379920fa7471ded",
+      "bytes": 23145,
+      "lines": 362,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "gui.py",
+      "sha256": "62e90564a5b869e5e26e49598900f9f56442dfa63da8ca0c50735403fbcbd3a8",
+      "bytes": 8413,
+      "lines": 140,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "memory.py",
+      "sha256": "a7dcbef50cebf4e44260a36f5959ecf755665ae803aa91c87254a54bdde08f35",
+      "bytes": 4138,
+      "lines": 82,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "research.py",
+      "sha256": "3e6eeff1b51771bb8184e3af7408539b825b2c3e6e4b41fd0d5626bc3a04bd16",
+      "bytes": 5320,
+      "lines": 94,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "Start-QDE.ps1",
+      "sha256": "d1a8f6c6ded376f9d809766aebacda19f3ac4b19f3c8f3d9e401e8613f50bab6",
+      "bytes": 851,
+      "lines": 14,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "tests/gui_smoke.py",
+      "sha256": "38304d8902fe51430cb26f15d0b24eeca5b9a4bfeeb2e700f45570c2c883f729",
+      "bytes": 1056,
+      "lines": 21,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "tests/test_engine.py",
+      "sha256": "40cc17642daacd35c43a996e9a6dc7f141ae6f7771dcf369d344451236e6bc4b",
+      "bytes": 6994,
+      "lines": 106,
+      "screening_candidates": [
+        42,
+        101
+      ],
+      "python_syntax": "ok",
+      "backup_verified": false
+    },
+    {
+      "tree": "QwenDevEngine-v02",
+      "path": "tests/test_v2.py",
+      "sha256": "376c8b9953b2559bd71b4875df637402f73381ef8866c5dadce27bcd9ca61b03",
+      "bytes": 19994,
+      "lines": 239,
+      "screening_candidates": [
+        38,
+        48,
+        146
+      ],
+      "python_syntax": "ok",
+      "backup_verified": false
+    },
+    {
+      "tree": "staged-0.9.2",
+      "path": "install.ps1",
+      "sha256": "60a2b7f95312212c007875ebb7959f3a628f4e2238b7ff34599613f0da72de03",
+      "bytes": 6956,
+      "lines": 170,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "staged-0.9.2",
+      "path": "qwen_pro.html",
+      "sha256": "417819735c361d3fbf9ff97c259741ccc190656eb0edcecb1565c6703318705f",
+      "bytes": 55301,
+      "lines": 487,
+      "screening_candidates": [],
+      "backup_verified": true
+    },
+    {
+      "tree": "staged-0.9.2",
+      "path": "qwen_pro.py",
+      "sha256": "d1d3f4ba4a4225cfa224e0f538cd11f7612903eb9a5acab3acfe8d171ab4fc3b",
+      "bytes": 11730,
+      "lines": 238,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    },
+    {
+      "tree": "staged-0.9.2",
+      "path": "qwen_workspace.py",
+      "sha256": "535eb9368322355110d5f9550e06b0b885478dfc8f4663d7306bedcf794a523c",
+      "bytes": 14466,
+      "lines": 313,
+      "screening_candidates": [],
+      "python_syntax": "ok",
+      "backup_verified": true
+    }
+  ],
+  "storage": {
+    "project_directories": 2,
+    "sandbox_history": {
+      "known_schema_names": [
+        "history",
+        "sqlite_sequence"
+      ],
+      "other_count": 0
+    },
+    "sandbox_memory": {
+      "known_schema_names": [
+        "chunks",
+        "chunks_path",
+        "notes",
+        "tasks"
+      ],
+      "other_count": 0
+    },
+    "schema_counts": {
+      "project history": [
+        {
+          "schema": {
+            "known_schema_names": [
+              "history",
+              "sqlite_sequence"
+            ],
+            "other_count": 0
+          },
+          "count": 1
+        }
+      ],
+      "project memory": [
+        {
+          "schema": {
+            "known_schema_names": [
+              "chunks",
+              "chunks_path",
+              "notes",
+              "tasks"
+            ],
+            "other_count": 0
+          },
+          "count": 1
+        }
+      ]
+    }
+  }
+}
